@@ -1,0 +1,76 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    background: radial-gradient(circle, #2b0014 0%, #000 75%);
+    font-family: "Courier New", monospace;
+    cursor: grab;
+    user-select: none;
+    touch-action: none; /* evita que el celular mueva la página */
+}
+
+body:active {
+    cursor: grabbing;
+}
+
+.scene {
+    position: relative;
+    flex-shrink: 0;
+    width: 500px;
+    height: 450px;
+    perspective: 900px;
+    animation: latido 1s ease-in-out infinite;
+}
+
+.heart {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-style: preserve-3d;
+}
+
+.heart span {
+    position: absolute;
+    font-size: 15px;
+    font-weight: bold;
+    color: #ff2d75;
+    text-shadow: 0 0 6px #ff0055;
+}
+
+.mensaje {
+    position: absolute;
+    top: 43%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-family: "Brush Script MT", Bookman Old;
+    font-size: 56px;
+    color: #fff;
+    text-shadow: 0 0 10px #ff2d75, 0 0 30px #ff0055;
+}
+
+.ayuda {
+    position: fixed;
+    bottom: 15px;
+    width: 100%;
+    text-align: center;
+    font-size: 13px;
+    color: #ff9ab9;
+}
+
+@keyframes latido {
+    0%, 40%, 100% { scale: 1; }
+    20%           { scale: 1.08; }
+}
+
+@media (max-width: 520px) {
+    .scene { zoom: 0.7; }
+}
